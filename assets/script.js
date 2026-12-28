@@ -94,3 +94,75 @@ if (gallery) {
   }
   show(0);
 }
+
+// Play muted video automatically when it is in view. Honor user motion
+// preferences, avoid duplicate streams, and load lower videos on demand.
+const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const videos = [...document.querySelectorAll("video[data-autoplay-video]")];
+const heroVideo = document.querySelector("#hero-video");
+const heroToggle = document.querySelector(".hero-motion-toggle");
+const visibility = new Map();
+const manualPause = new Set();
+let heroRequested = false;
+function prepare(video) {
+  if (!video.getAttribute("src")) video.src = video.dataset.src;
+  video.muted = true;
+  video.defaultMuted = true;
+  video.loop = true;
+  video.playsInline = true;
+}
+function playVideo(video) {
+  prepare(video);
+  video.play().catch(() => { if (video === heroVideo && heroToggle) updateHeroToggle(); });
+}
+function updateHeroToggle() {
+  if (!heroVideo || !heroToggle) return;
+  const playing = !heroVideo.paused;
+  heroToggle.setAttribute("aria-label", playing ? "Pause background video" : "Play background video");
+  heroToggle.firstElementChild.textContent = playing ? "Ⅱ" : "▶";
+}
+if (heroVideo && heroToggle) {
+  heroToggle.hidden = false;
+  heroVideo.addEventListener("playing", () => {
+    heroVideo.classList.add("is-playing");
+    updateHeroToggle();
+  });
+  heroVideo.addEventListener("pause", updateHeroToggle);
+  heroToggle.addEventListener("click", () => {
+    if (heroVideo.paused) { manualPause.delete(heroVideo); heroRequested = true; playVideo(heroVideo); }
+    else { manualPause.add(heroVideo); heroRequested = false; heroVideo.pause(); updateHeroToggle(); }
+  });
+  updateHeroToggle();
+}
+function syncVideo(video, inView) {
+  visibility.set(video, inView);
+  const allowMotion = !motion.matches || (video === heroVideo && heroRequested);
+  if (!inView || !allowMotion || document.hidden) {
+    if (!video.paused) video.pause();
+    if (motion.matches && video === heroVideo && !heroRequested) video.classList.remove("is-playing");
+    if (inView && video !== heroVideo && !video.getAttribute("src")) prepare(video);
+    return;
+  }
+  if (!manualPause.has(video)) playVideo(video);
+}
+videos.forEach(video => {
+  video.autoplay = !motion.matches;
+  if (video !== heroVideo) {
+    // Browser controls may be used explicitly; keep manually paused clips paused.
+    video.addEventListener("pause", () => {
+      if (visibility.get(video) && !document.hidden && !motion.matches) manualPause.add(video);
+    });
+    video.addEventListener("play", () => manualPause.delete(video));
+  }
+});
+if ("IntersectionObserver" in window) {
+  const videoObserver = new IntersectionObserver(entries => entries.forEach(entry => syncVideo(entry.target, entry.isIntersecting)), {threshold:.12});
+  videos.forEach(video => videoObserver.observe(video));
+} else {
+  videos.forEach(video => syncVideo(video,true));
+}
+document.addEventListener("visibilitychange", () => videos.forEach(video => syncVideo(video,visibility.get(video))));
+motion.addEventListener("change", () => {
+  heroRequested = false;
+  videos.forEach(video => { video.autoplay = !motion.matches; syncVideo(video, visibility.get(video)); });
+});
