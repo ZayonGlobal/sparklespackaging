@@ -11,7 +11,8 @@
   <link rel="stylesheet" href="assets/styles.css">
   <title>Packaging Services — Sparkles Packaging</title>
 </head>
-<body>
+<body class="page-services">
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand-lockup" href="index.html">
@@ -21,25 +22,26 @@
           <span class="brand-descriptor">Packaging &amp; Business Enterprise</span>
         </span>
       </a>
-      <nav class="main-nav" aria-label="Primary navigation">
+      <nav class="main-nav" id="main-navigation" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html">Home</a>
         <a class="nav-link is-active" href="services.html">Services</a>
         <a class="nav-link" href="products.html">Products</a>
         <a class="nav-link" href="materials.html">Materials</a>
         <a class="nav-link" href="consultation.html">Consultation</a>
         <a class="nav-link" href="contact.html">Contact</a>
-        <button class="nav-cta mobile-only" data-whatsapp="Hello Sparkles, I would like to start a packaging brief.">Start a brief</button>
+        <button class="nav-cta mobile-only" data-whatsapp="Hello Sparkles, I would like to start a packaging brief.">Request a quote <span aria-hidden="true">↗</span></button>
       </nav>
-      <button class="nav-cta desktop-only" data-whatsapp="Hello Sparkles, I would like to start a packaging brief.">Start a packaging brief</button>
-      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
+      <button class="nav-cta desktop-only" data-whatsapp="Hello Sparkles, I would like to start a packaging brief.">Request a quote <span aria-hidden="true">↗</span></button>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
       </button>
     </div>
   </header>
-  <main>
+  <main id="main-content">
     <section class="page-hero">
-      <div class="page-hero-glow"></div>
+
       <div class="container page-hero-inner">
-        <div class="eyebrow"><span class="eyebrow-dot"></span> Services</div>
+        <div class="eyebrow"> Services</div>
         <h1>From packaging idea to <span class="text-gradient">market.</span></h1>
         <p class="page-hero-lede">We help businesses choose, brand, source and deliver packaging that fits the product — from custom printed nylon and labels to woven and laminated sacks.</p>
         <div class="page-hero-actions">
@@ -57,9 +59,9 @@
         </div>
         <div class="catalog-grid">
           <article class="catalog-card">
-            <div class="catalog-card-media"><img src="assets/img/labels-food.jpg" alt="Packaging design and branding" loading="lazy"></div>
+            <div class="catalog-card-media"><img src="assets/img/labels-food.webp" alt="Packaging design and branding" loading="lazy"></div>
             <div class="catalog-card-body">
-              <span class="catalog-card-tag">01 · Branding</span>
+              <span class="catalog-card-tag">Branding</span>
               <h3>Packaging design &amp; branding</h3>
               <p>Turn your product idea into packaging that looks professional, communicates clearly and is ready for production.</p>
               <p><strong>We help with:</strong> artwork direction, layout, print preparation and packaging presentation.</p>
@@ -67,9 +69,9 @@
             </div>
           </article>
           <article class="catalog-card">
-            <div class="catalog-card-media"><img src="assets/img/films-nylon.jpg" alt="Custom packaging printing" loading="lazy"></div>
+            <div class="catalog-card-media"><img src="assets/img/films-nylon.webp" alt="Custom packaging printing" loading="lazy"></div>
             <div class="catalog-card-body">
-              <span class="catalog-card-tag">02 · Printing</span>
+              <span class="catalog-card-tag">Printing</span>
               <h3>Custom packaging printing</h3>
               <p>Brand your nylon, flexible film, pouches and other packaging with sharp, market-ready printing.</p>
               <p><strong>Options:</strong> material, size, thickness, print colours, finish and quantity.</p>
@@ -77,9 +79,9 @@
             </div>
           </article>
           <article class="catalog-card">
-            <div class="catalog-card-media"><img src="assets/img/bags.jpg" alt="Packaging material supply" loading="lazy"></div>
+            <div class="catalog-card-media"><img src="assets/img/bags.webp" alt="Packaging material supply" loading="lazy"></div>
             <div class="catalog-card-body">
-              <span class="catalog-card-tag">03 · Supply</span>
+              <span class="catalog-card-tag">Supply</span>
               <h3>Packaging material supply</h3>
               <p>Source plain packaging materials in practical quantities for production, retail, agriculture, food and distribution.</p>
               <p><strong>Available:</strong> nylon, sacks, film, liners and related materials.</p>
@@ -87,9 +89,9 @@
             </div>
           </article>
           <article class="catalog-card">
-            <div class="catalog-card-media"><img src="assets/img/bags.jpg" alt="Woven and laminated sacks" loading="lazy"></div>
+            <div class="catalog-card-media"><img src="assets/img/bags.webp" alt="Woven and laminated sacks" loading="lazy"></div>
             <div class="catalog-card-body">
-              <span class="catalog-card-tag">04 · Bulk packaging</span>
+              <span class="catalog-card-tag">Bulk packaging</span>
               <h3>Woven &amp; laminated sacks</h3>
               <p>Durable bulk packaging for rice, grains, animal feed, fertilizer, charcoal, cement and industrial products.</p>
               <p><strong>We specify:</strong> size, GSM, lamination, valve, construction and custom print.</p>
@@ -97,9 +99,9 @@
             </div>
           </article>
           <article class="catalog-card">
-            <div class="catalog-card-media"><img src="assets/img/labels-food.jpg" alt="Labels and food packaging" loading="lazy"></div>
+            <div class="catalog-card-media"><img src="assets/img/labels-food.webp" alt="Labels and food packaging" loading="lazy"></div>
             <div class="catalog-card-body">
-              <span class="catalog-card-tag">05 · Product presentation</span>
+              <span class="catalog-card-tag">Product presentation</span>
               <h3>Labels, stickers &amp; food packaging</h3>
               <p>Give your product a consistent branded appearance with labels, seals and food packaging solutions.</p>
               <p><strong>Best for:</strong> food, beverages, household products, personal care and retail brands.</p>
@@ -107,9 +109,9 @@
             </div>
           </article>
           <article class="catalog-card">
-            <div class="catalog-card-media"><img src="assets/img/preforms-caps.jpg" alt="Packaging sourcing" loading="lazy"></div>
+            <div class="catalog-card-media"><img src="assets/img/preforms-caps.webp" alt="Packaging sourcing" loading="lazy"></div>
             <div class="catalog-card-body">
-              <span class="catalog-card-tag">06 · Sourcing</span>
+              <span class="catalog-card-tag">Sourcing</span>
               <h3>Packaging sourcing &amp; procurement</h3>
               <p>Not sure what material or specification your product needs? We help you identify the right packaging route before you place a bulk order.</p>
               <p><strong>Bring:</strong> product type, sample/photo, size, quantity and destination.</p>
@@ -117,9 +119,9 @@
             </div>
           </article>
           <article class="catalog-card">
-            <div class="catalog-card-media"><img src="assets/img/films-nylon.jpg" alt="Bulk order and delivery" loading="lazy"></div>
+            <div class="catalog-card-media"><img src="assets/img/films-nylon.webp" alt="Bulk order and delivery" loading="lazy"></div>
             <div class="catalog-card-body">
-              <span class="catalog-card-tag">07 · Logistics</span>
+              <span class="catalog-card-tag">Logistics</span>
               <h3>Bulk order &amp; delivery coordination</h3>
               <p>We coordinate packaging supply for businesses ordering at volume, including delivery planning to your destination.</p>
               <p><strong>Delivery:</strong> Nigeria-wide and international orders subject to quotation and logistics.</p>
@@ -127,9 +129,9 @@
             </div>
           </article>
           <article class="catalog-card">
-            <div class="catalog-card-media"><img src="assets/img/preforms-caps.jpg" alt="Packaging consultation" loading="lazy"></div>
+            <div class="catalog-card-media"><img src="assets/img/preforms-caps.webp" alt="Packaging consultation" loading="lazy"></div>
             <div class="catalog-card-body">
-              <span class="catalog-card-tag">08 · Advisory</span>
+              <span class="catalog-card-tag">Advisory</span>
               <h3>Packaging consultation</h3>
               <p>Practical guidance on material choice, size, thickness, printing, quantity and packaging presentation before committing to production.</p>
               <p><strong>Ideal for:</strong> new products, rebrands and businesses scaling production.</p>
@@ -175,6 +177,7 @@
         <a href="products.html">Products</a>
         <a href="materials.html">Materials &amp; sacks</a>
         <a href="consultation.html">Consultation</a>
+        <a href="contact.html">Contact</a>
       </div>
       <div class="footer-contact">
         <p class="footer-label">Talk to us</p>
@@ -187,7 +190,7 @@
     </div>
     <div class="container footer-bottom">
       <span>&copy; 2026 Sparkles Packaging &amp; Business Enterprise</span>
-      <span>Packaging partnership for industry</span>
+
     </div>
   </footer>
   <button class="floating-whatsapp" data-whatsapp="Hello Sparkles, I would like to speak with the packaging team." aria-label="Chat with Sparkles on WhatsApp">

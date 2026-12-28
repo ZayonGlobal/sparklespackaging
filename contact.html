@@ -10,31 +10,9 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="stylesheet" href="assets/styles.css">
   <title>Contact — Sparkles Packaging</title>
-  <style>
-    .contact-grid { display: grid; gap: 48px; align-items: start; }
-    @media (min-width: 900px) { .contact-grid { grid-template-columns: 1fr 1fr; gap: 56px; } }
-    .contact-copy { display: flex; flex-direction: column; align-items: flex-start; }
-    .contact-copy .section-tag { margin-bottom: 16px; }
-    .contact-copy h2 { font-size: clamp(26px, 3.2vw, 34px); margin: 0 0 14px; }
-    .contact-copy .lede { color: var(--ink-soft); line-height: 1.7; max-width: 42ch; margin: 0 0 28px; font-size: 16px; }
-    .detail-list { display: grid; gap: 0; width: 100%; margin: 0 0 28px; border: 1px solid rgba(27,20,14,0.08); border-radius: 18px; overflow: hidden; background: #fff; }
-    .detail-item { display: grid; grid-template-columns: 90px 1fr; gap: 12px; padding: 14px 18px; border-bottom: 1px solid rgba(27,20,14,0.06); align-items: baseline; }
-    .detail-item:last-child { border-bottom: none; }
-    .detail-item strong { font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-soft); margin: 0; }
-    .detail-item span { font-size: 15px; color: var(--ink); font-weight: 500; }
-    .form-card { background: rgba(255,255,255,0.95); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: 28px; padding: 32px 28px; border: 1px solid rgba(27,20,14,0.07); box-shadow: 0 16px 48px -12px rgba(27,20,14,0.12); }
-    .form-card form { display: flex; flex-direction: column; gap: 20px; }
-    .form-card label { display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 600; color: var(--ink); margin: 0; }
-    .form-card input, .form-card textarea { display: block; width: 100%; margin: 0; padding: 14px 16px; font-family: inherit; font-size: 15px; border: 1.5px solid rgba(27,20,14,0.12); border-radius: 12px; background: #FAFAFA; color: var(--ink); transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease; }
-    .form-card input:focus, .form-card textarea:focus { outline: none; border-color: var(--blue); background: #fff; box-shadow: 0 0 0 4px rgba(27,51,224,0.08); }
-    .form-card textarea { min-height: 140px; resize: vertical; line-height: 1.55; }
-    .success-state { text-align: center; padding: 36px 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-    .success-state h3 { font-size: 20px; margin: 8px 0 4px; }
-    .success-state p { color: var(--ink-soft); margin: 0 0 16px; max-width: 28ch; }
-    @media (max-width: 899px) { .form-card { padding: 26px 20px; } .detail-item { grid-template-columns: 1fr; gap: 4px; } }
-  </style>
 </head>
-<body>
+<body class="page-contact">
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand-lockup" href="index.html">
@@ -44,26 +22,27 @@
           <span class="brand-descriptor">Packaging &amp; Business Enterprise</span>
         </span>
       </a>
-      <nav class="main-nav" aria-label="Primary navigation">
+      <nav class="main-nav" id="main-navigation" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html">Home</a>
         <a class="nav-link" href="services.html">Services</a>
         <a class="nav-link" href="products.html">Products</a>
         <a class="nav-link" href="materials.html">Materials</a>
         <a class="nav-link" href="consultation.html">Consultation</a>
         <a class="nav-link is-active" href="contact.html">Contact</a>
-        <button class="nav-cta mobile-only" data-whatsapp="Hello Sparkles, I would like a packaging quote.">Get quote</button>
+        <button class="nav-cta mobile-only" data-whatsapp="Hello Sparkles, I would like a packaging quote.">Request a quote <span aria-hidden="true">↗</span></button>
       </nav>
-      <button class="nav-cta desktop-only" data-whatsapp="Hello Sparkles, I would like a packaging quote.">Get quote</button>
-      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
+      <button class="nav-cta desktop-only" data-whatsapp="Hello Sparkles, I would like a packaging quote.">Request a quote <span aria-hidden="true">↗</span></button>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
       </button>
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="page-hero">
-      <div class="page-hero-glow"></div>
+
       <div class="container page-hero-inner">
-        <div class="eyebrow"><span class="eyebrow-dot"></span> Contact</div>
+        <div class="eyebrow"> Contact</div>
         <h1>A clear next step for your <span class="text-gradient">packaging.</span></h1>
         <p class="page-hero-lede">Send a short note about what you need — we continue on WhatsApp with MOQ guidance and next steps.</p>
         <div class="page-hero-actions">
@@ -81,7 +60,7 @@
           <div class="detail-list">
             <div class="detail-item"><strong>Lagos</strong><span>41 Olowu Street, Ikeja</span></div>
             <div class="detail-item"><strong>Ilorin</strong><span>No. 9 Balogun Fulani Road</span></div>
-            <div class="detail-item"><strong>Phone</strong><span>+234 806 561 7524</span></div>
+            <div class="detail-item"><strong>Phone</strong><a href="tel:+2348065617524">+234 806 561 7524</a></div>
             <div class="detail-item"><strong>Hours</strong><span>Mon–Sat, 9:00 AM–7:00 PM</span></div>
           </div>
         </div>
@@ -89,6 +68,8 @@
         <div class="form-card">
           <div id="contact-form-wrap">
             <form id="contact-form">
+              <h2>Request a quote</h2>
+              <p class="form-help">Tell us about your project. Your message will open in WhatsApp for you to send.</p>
               <label>Your name or company
                 <input name="company" required placeholder="Name or business">
               </label>
@@ -102,7 +83,7 @@
             <span class="success-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
             <h3>Ready for WhatsApp</h3>
             <p>Continue there so the team can reply with the right next step.</p>
-            <button class="btn btn-primary" data-whatsapp="Hello Sparkles, I would like to continue my packaging conversation.">Open WhatsApp</button>
+            <button class="btn btn-primary" id="retry-whatsapp" type="button">Open WhatsApp again</button><button class="text-link" id="edit-brief" type="button">Edit your message</button>
           </div>
         </div>
       </div>
@@ -127,6 +108,7 @@
         <a href="products.html">Products</a>
         <a href="materials.html">Materials &amp; sacks</a>
         <a href="consultation.html">Consultation</a>
+        <a href="contact.html">Contact</a>
       </div>
       <div class="footer-contact">
         <p class="footer-label">Talk to us</p>

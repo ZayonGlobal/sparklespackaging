@@ -11,7 +11,8 @@
   <link rel="stylesheet" href="assets/styles.css">
   <title>Consultation — Sparkles Packaging</title>
 </head>
-<body>
+<body class="page-consultation">
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand-lockup" href="index.html">
@@ -21,25 +22,26 @@
           <span class="brand-descriptor">Packaging &amp; Business Enterprise</span>
         </span>
       </a>
-      <nav class="main-nav" aria-label="Primary navigation">
+      <nav class="main-nav" id="main-navigation" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html">Home</a>
         <a class="nav-link" href="services.html">Services</a>
         <a class="nav-link" href="products.html">Products</a>
         <a class="nav-link" href="materials.html">Materials</a>
         <a class="nav-link is-active" href="consultation.html">Consultation</a>
         <a class="nav-link" href="contact.html">Contact</a>
-        <button class="nav-cta mobile-only" data-whatsapp="Hello Sparkles, I would like to start a packaging brief.">Start a brief</button>
+        <button class="nav-cta mobile-only" data-whatsapp="Hello Sparkles, I would like to start a packaging brief.">Request a quote <span aria-hidden="true">↗</span></button>
       </nav>
-      <button class="nav-cta desktop-only" data-whatsapp="Hello Sparkles, I would like to start a packaging brief.">Start a packaging brief</button>
-      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
+      <button class="nav-cta desktop-only" data-whatsapp="Hello Sparkles, I would like to start a packaging brief.">Request a quote <span aria-hidden="true">↗</span></button>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
       </button>
     </div>
   </header>
-  <main>
+  <main id="main-content">
     <section class="page-hero">
-      <div class="page-hero-glow"></div>
+
       <div class="container page-hero-inner">
-        <div class="eyebrow"><span class="eyebrow-dot"></span> Consultation</div>
+        <div class="eyebrow"> Consultation</div>
         <h1>Start with the product. Find the <span class="text-gradient">right</span> medium.</h1>
         <p class="page-hero-lede">Not sure whether you need carton, nylon, woven sack, flexible film, a pouch, or another route? We help you compare the practical options before you place an order.</p>
         <div class="page-hero-actions">
@@ -49,7 +51,7 @@
     </section>
     <section class="section">
       <div class="container split">
-        <div class="split-media"><img src="assets/img/films-nylon.jpg" alt="Packaging materials for consultation"></div>
+        <div class="split-media"><img src="assets/img/films-nylon.webp" alt="Packaging materials for consultation"></div>
         <div>
           <div class="steps">
             <div class="step"><strong>1 · Understand the product</strong><p>What it is, how it behaves, how it is handled, and what it needs protection from.</p></div>
@@ -88,6 +90,7 @@
         <a href="products.html">Products</a>
         <a href="materials.html">Materials &amp; sacks</a>
         <a href="consultation.html">Consultation</a>
+        <a href="contact.html">Contact</a>
       </div>
       <div class="footer-contact">
         <p class="footer-label">Talk to us</p>
@@ -100,7 +103,7 @@
     </div>
     <div class="container footer-bottom">
       <span>&copy; 2026 Sparkles Packaging &amp; Business Enterprise</span>
-      <span>Packaging partnership for industry</span>
+
     </div>
   </footer>
   <button class="floating-whatsapp" data-whatsapp="Hello Sparkles, I would like to speak with the packaging team." aria-label="Chat with Sparkles on WhatsApp">
